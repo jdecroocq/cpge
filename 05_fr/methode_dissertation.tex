@@ -1,0 +1,237 @@
+
+
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{lastpage}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[version=4]{mhchem}
+\usepackage{bm}
+\usepackage{ragged2e}
+\usepackage{dsfont}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{tkz-tab}
+\usepackage{xstring}
+\usepackage{xparse}
+\usepackage{enumitem}
+\usepackage{datetime}
+\usepackage[most]{tcolorbox}
+
+\geometry{
+  margin=2cm,
+  top=1.2cm,
+  bottom=1cm,
+  includefoot
+}
+
+\setlength{\footskip}{1.2cm}
+\setlength{\columnsep}{1.2cm}
+\setlength{\columnseprule}{0.4pt}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0em}
+  {\underline}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {}
+  {0em}
+  {}
+\titlespacing*{\subsection}{0pt}{0.5cm}{0.2cm}
+
+\setlist[itemize]{
+    label=\textbf{--},
+    topsep=0.4\baselineskip,
+    itemsep=0.4\baselineskip,
+    parsep=0pt,
+    partopsep=0pt,
+    leftmargin=*
+}
+
+\newlist{subitemize}{itemize}{1}
+
+\setlist[subitemize]{
+    label=\raisebox{0.28ex}{\scalebox{0.70}{$\bullet$}},
+    nosep, 
+    topsep=0pt,
+    leftmargin=*,
+    after=\vspace{0pt} 
+}
+
+\newcommand{\repere}{%
+  05\_fr\_% 
+  \twodigit{\numexpr\year-2000\relax}%
+  \twodigit{\month}%
+  \twodigit{\day}%
+  \twodigit{\currenthour}%
+  \twodigit{\currentminute}%
+}
+
+% Paramétrage du pied de page.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small 2025--2027}
+\fancyfoot[C]{\small \thepage/\pageref{LastPage}}
+\fancyfoot[R]{\small TSI -- Jean Decroocq}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrulewidth}{0pt}
+
+\newtcbox{\code}{
+  on line,
+  colback=gray!10,
+  colframe=gray!10,
+  arc=2pt,
+  boxrule=0pt,
+  left=-1pt,
+  right=-1pt,
+  top=-1pt,
+  bottom=-1pt,
+  fontupper=\ttfamily
+}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize\color[HTML]{606060},
+    numbers=left,
+    numberstyle=\color{gray},
+    breaklines=true,
+    showstringspaces=false,
+    frame=none,
+    tabsize=4,
+    backgroundcolor=\color{gray!10},
+    identifierstyle=\color[HTML]{000000},
+    keywordstyle=\color[HTML]{1865ea},
+    stringstyle=\color[HTML]{e94a4f},
+    commentstyle=\color[HTML]{15af50},
+    literate={é}{{\'e}}1
+           {è}{{\`e}}1
+           {à}{{\`a}}1
+           {ç}{{\c c}}1
+           {ù}{{\`u}}1
+           {â}{{\^a}}1
+           {ê}{{\^e}}1
+           {î}{{\^i}}1
+           {ô}{{\^o}}1
+           {û}{{\^u}}1
+}
+
+% ===================================================================
+% DÉBUT DU DOCUMENT
+% ===================================================================
+\begin{document}
+
+% --- EN-TÊTE DE LA FICHE ---
+\noindent
+\begin{minipage}[t]{0.15\textwidth}
+    \small \texttt{\repere}
+\end{minipage}%
+\begin{minipage}[t]{0.7\textwidth}
+    \centering
+    \small Méthodologie du Français en CPGE
+\end{minipage}
+
+\noindent
+\centering
+{\large \textbf{Dissertation}} \\
+{\small \textit{Concours CCINP \& Centrale-Supélec}} 
+\vspace{0.3cm}
+
+\justifying
+% ===================================================================
+% CORPS DE LA FICHE
+% ===================================================================
+
+\section{Travail préparatoire}
+
+Cette étape, réalisée exclusivement au brouillon, conditionne la cohérence du devoir.
+
+\begin{itemize}
+    \item \textbf{Analyse sémantique :}
+    Il est nécessaire de définir les termes de la citation et d'en traquer les polysémies. On examine les relations logiques pour saisir le périmètre exact du sujet.
+
+    \item \textbf{Identification du problème :}
+    On confronte la thèse de l'auteur à la réalité pour déceler ce qui fait difficulté. Le problème naît d'une tension ou d'un paradoxe qui empêche d'adhérer pleinement et immédiatement à la citation.
+
+    \item \textbf{Problématique :}
+    Elle découle du problème et se formule sous la forme d'une question centrale. Elle servira de fil directeur à l'intégralité du développement.
+\end{itemize}
+
+
+\section{Introduction}
+
+D'une longueur comprise entre dix lignes et une page, elle suit une progression rigoureuse en six mouvements.
+
+\begin{itemize}
+    \item \textbf{Préambule \P :}
+    Il amène le sujet par une définition, un contexte culturel ou un paradoxe. Les généralités vides de sens (du type « Depuis toujours... ») sont à proscrire absolument.
+    \item \textbf{Citation \P :}
+     Elle doit être reproduite intégralement, correctement référencée et intégrée de manière fluide.
+    \item \textbf{Explicitation :}
+    On explique brièvement le sens de la thèse de l'auteur et les enjeux qu'elle soulève, afin de justifier la pertinence de la question qui va suivre.
+    \item \textbf{Problématique :}
+    On pose clairement la question centrale qui guidera la réflexion.
+    \item \textbf{Annonce du plan \P :}
+    On expose les trois axes de la réflexion.
+    \item \textbf{Œuvres :}
+    On précise que la réflexion s'appuiera sur les trois œuvres au programme, énumérées dans l'ordre chronologique, en prenant soin de souligner les titres.
+    L'usage de l'impératif sur ces deux derniers mouvements peut permettre d'alléger le discours.
+\end{itemize}
+
+
+\section{Développement}
+
+La réflexion doit suivre une progression dialectique en trois parties, évitant la simple juxtaposition d'idées.
+
+\subsection{L'architecture du plan}
+\begin{itemize}
+    \item \textbf{I. Certes (Thèse) :}
+    On valide la thèse de l'auteur en montrant sa pertinence et sa justesse à travers les œuvres.
+
+    \item \textbf{II. Cependant (Critique) :}
+    On met en lumière les limites ou les contradictions de cette thèse. Il ne s'agit pas de la détruire, mais de la nuancer fortement.
+
+    \item \textbf{III. Finalement (Dépassement) :}
+    Cette partie résout la tension entre les deux premières. Elle propose un approfondissement ou une nouvelle perspective pour sortir de l'impasse.
+\end{itemize}
+
+\subsection{Le paragraphe argumentatif}
+Chaque partie se compose de deux ou trois sous-parties (paragraphes). La rigueur est ici fondamentale :
+
+\begin{itemize}
+    \item \textbf{Argument :}
+    Chaque paragraphe défend une idée directrice unique et abstraite.
+
+    \item \textbf{Confrontation des exemples :}
+    C'est la spécificité de la dissertation comparée. Pour chaque argument, il convient de convoquer au moins deux œuvres afin de les faire dialoguer (convergences ou divergences). L'exemple unique est à éviter, sauf cas exceptionnel de densité analytique extrême.
+    Les exemples doivent être analysés pour prouver l'argument, et non simplement racontés.
+\end{itemize}
+
+
+\section{Conclusion}
+
+D'une longueur d'environ huit lignes, elle assure la clôture intellectuelle du devoir.
+
+\begin{itemize}
+    \item \textbf{Bilan :}
+    On récapitule le cheminement de la pensée et on apporte une réponse ferme et définitive à la problématique.
+
+    \item \textbf{Ouverture :}
+    Elle élargit la réflexion vers un domaine connexe. On ne pose jamais de nouvelle question, on ne mentionne plus les œuvres, et on s'abstient de tout commentaire politique ou religieux.
+\end{itemize}
+
+\end{document}
